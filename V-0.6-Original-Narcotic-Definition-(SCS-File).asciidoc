@@ -1,4 +1,5 @@
-The following specification is parsed by the initial CLS tool developed by Boris Düdder in his PhD dissertation.
+The following SCS specification is parsed by the initial CLS tool developed by Boris Düdder in his PhD dissertation **[[Automatic Synthesis of Component & Connector-Software Architectures with Bounded Combinatory Logic, 2014|https://eldorado.tu-dortmund.de/handle/2003/33659]]**. This was placed in a file "file.scs". Then a second file was required to capture the 
+
 
 ### declarations
 
