@@ -1,0 +1,853 @@
+The following specification is parsed by the initial CLS tool developed by Boris Düdder in his PhD dissertation.
+
+### declarations
+
+[source,java]
+----
+Fields : {  λ var1.   {letbox NumPiles  = {var1}  in {
+box ["// every solitaire variation must have scoreview but numLeft is optional
+// only show it if you need it
+IntegerView scoreView;
+IntegerView numLeftView;
+Deck deck;
+DeckView deckView;
+Pile[] pile = new Pile[" NumPiles "];
+PileView[] pileView = new PileView[" NumPiles "];
+"]
+}}
+
+}
+
+PileToPileCondition : {box ["if (!target.empty() && target.rank() == card.getRank()) {
+	String pile1Name = target.getName();
+	String pile2Name = source.getName();
+	int rc = pile1Name.compareTo (pile2Name);
+	// We must be to the left
+	if (rc < 0) {
+		validation = true;
+	}
+}
+"]
+
+}
+
+InitializationNarcotic : {  λ var1.   {letbox NumPiles  = {var1}  in {
+box ["	// Fields
+	CardImages ci = getCardImages();
+	int cw = ci.getWidth();
+	int ch = ci.getHeight();
+	// Setup the scoreView
+	scoreView  = new IntegerView(score);
+	scoreView.setBounds (100 + (" NumPiles "+1)*cw, 20, 100, 60);
+	addViewWidget (scoreView);
+	scoreView.setMouseAdapter(new SolitaireReleasedAdapter(this));
+	
+	// Setup numLeft
+	numLeftView = new IntegerView (getNumLeft());
+	numLeftView.setBounds (200 + (" NumPiles "+1)*cw, 20, 100, 60);
+	addViewWidget (numLeftView);
+	numLeftView.setMouseAdapter(new SolitaireReleasedAdapter(this));
+	// add to our model a deck, properly shuffled using the seed. 
+	deck = new Deck();
+	deck.create(seed);
+	addModelElement(deck);
+	deckView = new DeckView(deck);
+	deckView.setBounds(20, 20, cw, ch);
+	addViewWidget(deckView);
+	deckView.setMouseAdapter(new DeckController (this));
+	for (int i = 0; i < " NumPiles " ; i++) {
+		pile[i] = new Pile(\"pile\" + i);
+		addModelElement(pile[i]);
+		
+		pileView[i]= new PileView(pile[i]);
+		pileView[i].setBounds(40 + i*20 + (i+1)*cw, 20, cw, ch);
+		addViewWidget(pileView[i]);
+		pileView[i].setMouseAdapter(new PileController (this, pileView[i]));
+	}
+	
+	updateNumberCardsLeft(52);
+	
+	// prepare game
+	// each column gets a card from the deck.
+	for (int i = 0; i < " NumPiles " ; i++) {
+		pile[i].add(deck.get());
+		updateNumberCardsLeft(-1);
+	}
+"]
+}}
+
+}
+
+Game : {  λ var1.   {letbox NameParameter  = {var1}  in {
+  λ var2.   {letbox MethodDeclarations  = {var2}  in {
+  λ var3.   {letbox FieldDeclarations  = {var3}  in {
+  λ var4.   {letbox WinParameter  = {var4}  in {
+  λ var5.   {letbox InitializeSteps  = {var5}  in {
+box ["=======" NameParameter "/" NameParameter ".java=======	
+package " NameParameter "=======+" NameParameter "/" NameParameter ".java=======;
+import ks.common.games.*;
+import ks.common.view.*;
+import ks.common.model.*;
+import ks.common.controller.*;
+import ks.client.gamefactory.GameWindow;
+import ks.launcher.Main;
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.Dimension;
+/** 
+ * The Game plugin is the constant upon which all other plugins are refined.
+ * <p>
+ * It is a fully working plugin that has absolutely no behavior or meaning. It won't have the
+ * Score or NumberOfCardsLeft, but it will at least be able to show a blank playing field.
+ * <p>
+ * @author: George T. Heineman (heineman@cs.wpi.edu)
+ */
+public class " NameParameter "=======+" NameParameter "/" NameParameter ".java======= extends Solitaire {
+	// extra class attributes go here
+	" FieldDeclarations "=======+" NameParameter "/" NameParameter ".java=======
+	
+	// extra methods here
+	" MethodDeclarations "=======+" NameParameter "/" NameParameter ".java=======
+	
+	/** Enable refinements to determine whether game has been won. */
+	public boolean hasWon () { 
+		" WinParameter "=======+" NameParameter "/" NameParameter ".java=======
+		
+		return false; 
+	}
+	/** Refinement determines initializations. */
+	public void initialize() { 
+		" InitializeSteps "=======+" NameParameter "/" NameParameter ".java=======
+		
+		// Cover the Container for any events not handled by a widget:
+		getContainer().setMouseMotionAdapter(new ks.common.controller.SolitaireMouseMotionAdapter(this));
+		getContainer().setMouseAdapter (new ks.common.controller.SolitaireReleasedAdapter(this));
+		getContainer().setUndoAdapter (new SolitaireUndoAdapter(this));
+	}
+	/** Refinement determines name. */
+	public String getName() { 
+		return \"" NameParameter "=======+" NameParameter "/" NameParameter ".java=======\";   // special case to be handled in parser specially. Parser quotes.
+	}
+	/** 
+	 * Helper routine for setting default widgets. This is defined so that any future layer
+	 * can use this method to define a reasonable default set of controllers for the widget.
+	 */
+	protected void setDefaultControllers (Widget w) {
+		w.setMouseMotionAdapter (new ks.common.controller.SolitaireMouseMotionAdapter(this));
+		w.setMouseAdapter (new ks.common.controller.SolitaireReleasedAdapter(this));
+		w.setUndoAdapter (new SolitaireUndoAdapter(this));
+	}
+	
+	// force to be able to launch directly. 
+	public static void main (String[] args) {
+		final JFrame jf = new JFrame();
+		JPanel jp = new JPanel();
+		JButton jb = new JButton (\"Start\");
+		jp.add(jb);
+		jf.add(jp);
+		jf.setSize(200, 200);
+		jf.setVisible(true);
+		jf.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+		jb.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent ae) {
+				// use temporary window as peer for retrieving deck images.
+				CardImagesLoader.getDeck(jf, \"oxymoron\");
+				jf.setVisible(false);
+				final GameWindow gw = Main.generateWindow(new " NameParameter "=======+" NameParameter "/" NameParameter ".java=======(), Deck.OrderBySuit);  
+				// properly exist program once selected.
+				gw.addWindowListener(new WindowAdapter() {
+					public void windowClosing (WindowEvent we) {
+						System.exit(0);
+					}
+				});
+				gw.setVisible(true);
+			}
+		});		
+	}
+}
+"]
+}}
+}}
+}}
+}}
+}}
+
+}
+
+PileMouseReleased : {box ["		
+/** Must be the CardView widget. */
+CardView cardView = (CardView) w;
+Card theCard = (Card) cardView.getModelElement();
+/** Recover the From Pile */
+PileView fromPileView = (PileView) c.getDragSource();
+Pile fromPile = (Pile) fromPileView.getModelElement();
+// Determine the To Pile
+Pile toPile = (Pile) src.getModelElement();
+// Try to make the move
+Move m = new MovePileCardPile (fromPile, theCard, toPile);
+if (m.doMove (theGame)) {
+	// SUCCESS
+	theGame.pushMove (m);
+} else {
+	// invalid move! Return to the pile from whence it came.
+	// Rely on the ability of each Widget to support this method.
+	fromPileView.returnWidget (cardView);
+}
+// Since we could be released over a widget, or over the container, 
+// we must repaint everything to be safe
+c.repaint();
+"]
+
+}
+
+Moves : {  λ var1.   {letbox Move  = {var1}  in {
+box [""Move
+""]
+}}
+
+}
+
+PileMouseClicked : {  λ var1.   {letbox NameParameter  = {var1}  in {
+box ["// Try to make the move
+Move m = new MoveRemoveCards (((" NameParameter ")theGame).pile);
+if (m.doMove (theGame)) {
+	// SUCCESS
+	theGame.pushMove (m);
+}
+"]
+}}
+
+}
+
+PileController : {  λ var1.   {letbox NameParameter  = {var1}  in {
+  λ var2.   {letbox PileDesignate  = {var2}  in {
+  λ var3.   {letbox PileMousePressed  = {var3}  in {
+  λ var4.   {letbox PileMouseClicked  = {var4}  in {
+  λ var5.   {letbox PileMouseReleased  = {var5}  in {
+box ["=======" NameParameter "/" PileDesignate "PileController.java=======package " NameParameter "=======+" NameParameter "/" PileDesignate "PileController.java=======;
+import java.awt.event.MouseEvent;
+import ks.common.model.*;
+import ks.common.view.*;
+import ks.common.controller.*;
+public class " PileDesignate "=======+" NameParameter "/" PileDesignate "PileController.java=======PileController extends SolitaireReleasedAdapter {
+  protected " NameParameter "=======+" NameParameter "/" PileDesignate "PileController.java======= theGame;
+  protected PileView src;
+	
+  public " PileDesignate "=======+" NameParameter "/" PileDesignate "PileController.java=======PileController(" NameParameter "=======+" NameParameter "/" PileDesignate "PileController.java======= theGame, PileView src) {
+	super(theGame);
+	this.theGame = theGame;
+	this.src = src;
+  }  
+	
+  public void mousePressed(MouseEvent me) {
+	Container c = theGame.getContainer();
+	
+	// Another Safety Check
+	Widget w = c.getActiveDraggingObject();
+	if (w != Container.getNothingBeingDragged()) {
+		System.err.println(\"mousePressed: Unexpectedly encountered a Dragging Object during a Mouse press.\");
+		return;
+	}
+	// should we ignore this 
+	boolean me_ignore = true;
+	Widget me_widget = null;
+	
+	// must both define me_ignore to false and set me_widget to valid widget
+	" PileMousePressed "=======+" NameParameter "/" PileDesignate "PileController.java=======
+	
+	if (me_ignore) {
+		return;
+	}
+		
+	if (me_widget == null) {
+		c.releaseDraggingObject();
+	} else {
+		// We tell the container what item is being dragged (and where in the Widget it was clicked)...
+		c.setActiveDraggingObject(me_widget, me);
+	
+		// and where it came from
+		c.setDragSource(src);
+	}
+	
+	c.repaint();
+  }
+	
+  public void mouseClicked(MouseEvent me) {
+	 " PileMouseClicked "=======+" NameParameter "/" PileDesignate "PileController.java=======
+  }
+	
+  public void mouseReleased(MouseEvent me) {
+    Container c = theGame.getContainer();
+	// Safety Check
+	Widget w = c.getActiveDraggingObject();
+	if (w == Container.getNothingBeingDragged()) {
+		return;
+	}
+		
+	" PileMouseReleased "=======+" NameParameter "/" PileDesignate "PileController.java=======
+		
+	// release the dragging object since the move is now complete (this 
+	// will reset container's dragSource).
+	c.releaseDraggingObject();
+	
+	c.repaint();
+  }
+}
+"]
+}}
+}}
+}}
+}}
+}}
+
+}
+
+PileRule : {box ["4"]
+
+}
+
+MoveRemoveCards : {  λ var1.   {letbox NameParameter  = {var1}  in {
+  λ var2.   {letbox NumPiles  = {var2}  in {
+box ["=======" NameParameter "/MoveRemoveCards.java=======package " NameParameter "=======+" NameParameter "/MoveRemoveCards.java=======;
+import ks.common.games.*;
+import ks.common.model.*;
+/**
+ * Represents the reset of the deck.
+ */
+public class MoveRemoveCards extends ks.common.model.Move {
+	
+	/** Piles. */
+	protected Pile[] piles;
+	protected Card[] removed;
+	public MoveRemoveCards(Pile[] piles) {
+		super();
+		this.piles = piles;
+		this.removed = new Card[piles.length];
+	}
+	
+	/**
+	 * Each move should knows how to execute itself.
+	 */
+	public boolean doMove (Solitaire theGame) {
+		// VALIDATE:
+		if (valid (theGame) == false)
+			return false;
+		// EXECUTE:
+		for (int i = 0; i < " NumPiles "=======+" NameParameter "/MoveRemoveCards.java=======; i++) {
+			removed[i] = piles[i].get();
+		}
+		// finally update the total number.
+		theGame.updateScore(removed.length);
+		return true;
+	}
+	/**
+	 * Undo move. 
+	 */
+	public boolean undo(ks.common.games.Solitaire theGame) {
+		theGame.updateScore(-removed.length);
+		for (int i = 0; i < " NumPiles "=======+" NameParameter "/MoveRemoveCards.java=======; i++) {
+			piles[i].add(removed[i]);
+			removed[i] = null;
+		}
+		
+		return true;
+	}
+	
+	/**
+	 * Validate Move.
+	 * @param game edu.wpi.cs.soltaire.games.Solitaire
+	 */
+	public boolean valid (ks.common.games.Solitaire theGame) {
+		// VALIDATION:
+		if (piles[0].empty()) { return false; }
+	
+		for (int i = 1; i < " NumPiles "=======+" NameParameter "/MoveRemoveCards.java=======; i++) {
+			if (piles[i].empty() || piles[i].rank() != piles[0].rank()) { return false; }
+		}
+		return true;
+	}
+}
+"]
+}}
+}}
+
+}
+
+DeckToStacks : {box ["DealStacksMove"]
+
+}
+
+Methods : {box ["// no additional methods
+"]
+
+}
+
+NameRule : {box ["Narcotic"]
+
+}
+
+PileMousePressed : {  λ var1.   {letbox NameParameter  = {var1}  in {
+box ["				
+// Ask PileView to retrieve the top card as a CardView Widget
+me_widget = src.getCardViewForTopCard(me);
+me_ignore = false;
+// we simply redraw our source pile to avoid flicker
+src.redraw();
+"]
+}}
+
+}
+
+AllControllers : {  λ var1.   {letbox Controller  = {var1}  in {
+box [""Controller
+""]
+}}
+
+}
+
+DeckResetPressed : {  λ var1.   {letbox NameParameter  = {var1}  in {
+box ["// Find the deck from our model and pile array. Frustrating that scope context could interfere. I guess
+// we could have placed this whole thing into its own block. This is issue with L1-language
+Move my = new ResetDeckMove(((" NameParameter ")theGame).deck, ((" NameParameter ")theGame).pile);
+if (my.doMove(theGame)) {
+	// SUCCESS: have solitaire game store this move
+	theGame.pushMove(my);
+} 
+"]
+}}
+
+}
+
+AutoMove : {box ["	/**
+	 * Make as many auto moves as possible.
+	 */
+	public void tryAutoMoves() {
+		Move m;
+		do {
+			m = autoMoveAvailable();
+			if (m!= null) {
+				if (m.doMove (this)) {
+					pushMove (m);
+					refreshWidgets();
+				} else {
+					// ERROR. Break now!
+					break;
+				}
+			}
+		} while (m != null);
+	}
+"]
+
+}
+
+Full : {  λ var1.   {letbox Moves  = {var1}  in {
+  λ var2.   {letbox Controller  = {var2}  in {
+  λ var3.   {letbox Game  = {var3}  in {
+box [""Moves
+Controller
+Game
+""]
+}}
+}}
+}}
+
+}
+
+DeckMousePressed : {  λ var1.   {letbox NameParameter  = {var1}  in {
+  λ var2.   {letbox ResetAlternative  = {var2}  in {
+box ["// Find the deck from our model and pile array. Bit of a hack
+Move mx = new DealStacksMove(((" NameParameter ")theGame).deck, ((" NameParameter ")theGame).pile);
+if (mx.doMove(theGame)) {
+	// SUCCESS: have solitaire game store this move
+	theGame.pushMove(mx);
+} else {
+	" ResetAlternative "
+}
+"]
+}}
+}}
+
+}
+
+PileMove : {  λ var1.   {letbox NameParameter  = {var1}  in {
+  λ var2.   {letbox Condition  = {var2}  in {
+box ["=======" NameParameter "/MovePileCardPile.java=======package " NameParameter "=======+" NameParameter "/MovePileCardPile.java=======;
+import ks.common.model.*;
+import ks.common.games.Solitaire;
+/**
+ * Move card between piles
+ */
+public class MovePileCardPile extends ks.common.model.Move {
+	protected Pile source;
+	protected Card card;
+	protected Pile target;
+	/**
+	 * Moves card from one pile to another.
+	 */
+	public MovePileCardPile(Pile from, Card object, Pile to) {
+		super();
+		this.source = from;
+		this.card = object;
+		this.target = to;
+	}
+	/**
+	 * To undo this move, we move the cards from top of the piles back to the deck
+	 */
+	public boolean undo(ks.common.games.Solitaire game) {
+		// move back
+		source.add(target.get());
+		return true;
+	}
+	
+	/**
+	 * Execute the move
+	 * @see ks.common.model.Move#doMove(ks.games.Solitaire)
+	 */
+	public boolean doMove(Solitaire game) {
+		if (!valid (game)) {
+			return false;
+		}
+		
+		// EXECUTE: When card is null, this move is a projection of a move. When not-null, the player
+		// has already grabbed a card 
+		if (card == null) {
+			target.add(source.get());
+		} else {
+			target.add(card);
+		}
+		return true;
+	}
+	
+	/**
+	 * Determines whether pile1 is to the left of pile2
+	 */
+	protected boolean toLeftOf(Pile pile1, Pile pile2) {
+		String pile1Name = pile1.getName();
+		String pile2Name = pile2.getName();
+		int rc = pile1Name.compareTo (pile2Name);
+		// We must be to the left
+		if (rc < 0) return true;
+		// all other cases return false.
+		return false;
+	}
+	
+	/**
+	 * Validate the move.
+	 * @see ks.common.model.Move#valid(ks.games.Solitaire)
+	 */
+	public boolean valid(Solitaire game) {
+		boolean validation = false;
+		
+		" Condition "=======+" NameParameter "/MovePileCardPile.java=======
+		
+		return validation;
+	}
+}
+"]
+}}
+}}
+
+}
+
+WinRule : {box ["	if (getScoreValue() == 52) { return true; }
+"]
+
+}
+
+BaseTestCase : {  λ var1.   {letbox NameParameter  = {var1}  in {
+box ["=======" NameParameter "/SolitaireTestCase.java=======package " NameParameter "=======+" NameParameter "/SolitaireTestCase.java=======;
+import java.awt.event.*;
+import junit.framework.TestCase;
+import ks.common.games.*;
+import ks.common.model.*;
+import ks.common.view.*;
+import ks.client.gamefactory.*;
+import ks.launcher.Main;
+	
+/**
+ * Defines useful helper methods for testing KombatSolitaire plugins.
+ * <p>
+ * If you would like to use this capability, have your JUnit test case
+ * extend from this class instead of {@link TestCase}.
+ * 
+ * @author George Heineman
+ */
+public abstract class SolitaireTestCase extends TestCase {
+	// this is the game under test.
+	" NameParameter "=======+" NameParameter "/SolitaireTestCase.java======= game;
+	
+	// window for game.
+	GameWindow gw;
+	/** (dx,dy) are offsets into the widget space. Feel Free to Use as Is. */
+	public MouseEvent createPressed (Solitaire game, Widget view, int dx, int dy) {
+		MouseEvent me = new MouseEvent(game.getContainer(), MouseEvent.MOUSE_PRESSED, 
+					System.currentTimeMillis(), 0, 
+					view.getX()+dx, view.getY()+dy, 0, false);
+		return me;
+	}
+		
+	/** (dx,dy) are offsets into the widget space. Feel Free to Use as Is. */
+	public MouseEvent createRightClick (Solitaire game, Widget view, int dx, int dy) {
+		MouseEvent me = new MouseEvent(game.getContainer(), MouseEvent.MOUSE_PRESSED, 
+					System.currentTimeMillis(), 0, 
+					view.getX()+dx, view.getY()+dy, 0, true);
+		return me;
+	}
+		
+	/** (dx,dy) are offsets into the widget space. Feel Free to Use as Is. */
+	public MouseEvent createReleased (Solitaire game, Widget view, int dx, int dy) {
+	MouseEvent me = new MouseEvent(game.getContainer(), MouseEvent.MOUSE_RELEASED, 
+					System.currentTimeMillis(), 0, 
+					view.getX()+dx, view.getY()+dy, 0, false);
+		return me;
+	}
+		
+	/** (dx,dy) are offsets into the widget space. Feel Free to Use as Is. */
+	public MouseEvent createClicked (Solitaire game, Widget view, int dx, int dy) {
+		MouseEvent me = new MouseEvent(game.getContainer(), MouseEvent.MOUSE_CLICKED, 
+					System.currentTimeMillis(), 0, 
+					view.getX()+dx, view.getY()+dy, 1, false);
+		return me;
+	}
+		
+	/** (dx,dy) are offsets into the widget space. Feel Free to Use as Is. */
+	public MouseEvent createDoubleClicked (Solitaire game, Widget view, int dx, int dy) {
+		MouseEvent me = new MouseEvent(game.getContainer(), MouseEvent.MOUSE_CLICKED, 
+					System.currentTimeMillis(), 0, 
+					view.getX()+dx, view.getY()+dy, 2, false);
+		return me;
+	}
+		
+	protected void setUp() {
+		game = new " NameParameter "=======+" NameParameter "/SolitaireTestCase.java=======();
+		
+		// Create game with fixed deck we know about...
+		gw = Main.generateWindow(game, Deck.OrderBySuit); 
+		
+	}
+		
+	// clean up properly
+	protected void tearDown() {
+		gw.setVisible(false);
+		gw.dispose();
+	}
+	
+}
+"]
+}}
+
+}
+
+DeckController : {  λ var1.   {letbox NameParameter  = {var1}  in {
+  λ var2.   {letbox DeckPressed  = {var2}  in {
+box ["=======" NameParameter "/DeckController.java=======package " NameParameter "=======+" NameParameter "/DeckController.java=======;
+import java.awt.event.MouseEvent;
+import ks.common.view.*;
+import ks.common.model.*;
+import ks.common.controller.*;
+/**
+ * Controller for Decks. Typical actions involve just dealing cards from deck, so this
+ * kind of controller is simpler to write. This standardized deck controller has only 
+ * press events (for now).
+ */
+public class DeckController extends SolitaireReleasedAdapter {
+	protected " NameParameter "=======+" NameParameter "/DeckController.java======= theGame;
+	
+	public DeckController(" NameParameter "=======+" NameParameter "/DeckController.java======= theGame) {
+		super(theGame);
+		this.theGame = theGame;
+	}
+	
+	// Deal cards
+	public void mousePressed(MouseEvent me) {
+	    Move m;
+		
+		// Action on press
+		" DeckPressed "=======+" NameParameter "/DeckController.java=======
+		
+		// have solitaire game refresh widgets that were affected 
+		theGame.refreshWidgets();
+	}
+}
+"]
+}}
+}}
+
+}
+
+AutoMoveAvailable : {box ["public Move autoMoveAvailable() {
+   return null;
+} 
+"]
+
+}
+
+PileDesignate : {box [""]
+
+}
+
+RemoveCards : {box ["MoveRemoveCards"]
+
+}
+
+DeckMove : {  λ var1.   {letbox NameParameter  = {var1}  in {
+box ["=======" NameParameter "/DealStacksMove.java=======package " NameParameter "=======+" NameParameter "/DealStacksMove.java=======;
+import ks.common.model.*;
+import ks.common.games.Solitaire;
+/**
+ * Deal Four Move
+ */
+public class DealStacksMove extends ks.common.model.Move {
+	/** The deck. */
+    protected Deck deck;
+	
+	/** Stacks. */
+	protected Stack[] stacks;
+	/**
+	 * Deal cards (in order) to the given stacks.
+	 */
+	public DealStacksMove(Deck from, Stack[] stacks) {
+		super();
+		this.deck   = from;
+		this.stacks = stacks;
+	}
+	
+	/**
+	 * Deal card to the given single stack.
+	 */
+	public DealStacksMove(Deck from, Stack singleStack) {
+		super();
+		this.deck   = from;
+		this.stacks = new Stack[] { singleStack};
+	}
+	
+	/**
+	 * To undo this move, we move the cards from top of the piles back to the deck
+	 */
+	public boolean undo(ks.common.games.Solitaire game) {
+		// move back
+		for (int i = stacks.length -1; i >=0; i--) {
+			deck.add(stacks[i].get());
+			game.updateNumberCardsLeft(1);
+		}
+		return true;
+	}
+	
+	/**
+	 * Execute the move
+	 * @see ks.common.model.Move#doMove(ks.games.Solitaire)
+	 */
+	public boolean doMove(Solitaire game) {
+		if (!valid (game)) {
+			return false;
+		}
+		
+		// EXECUTE
+		for (int i = 0; i < stacks.length; i++) {
+			stacks[i].add(deck.get());
+			game.updateNumberCardsLeft(-1);
+		}
+		return true;
+	}
+	
+	/**
+	 * Validate the move.
+	 * @see ks.common.model.Move#valid(ks.games.Solitaire)
+	 */
+	public boolean valid(Solitaire game) {
+		boolean validation = false;
+		
+		if (!deck.empty()) {
+            validation = true;
+        }
+		
+		return validation;
+	}
+}
+"]
+}}
+
+}
+
+PileToPile : {box ["MovePileCardPile"]
+
+}
+
+ResetDeckMove : {  λ var1.   {letbox NameParameter  = {var1}  in {
+box ["=======" NameParameter "/ResetDeckMove.java=======package " NameParameter "=======+" NameParameter "/ResetDeckMove.java=======;
+import ks.common.games.*;
+import ks.common.model.*;
+/**
+ * Represents the reset of the deck given an array of (or just a single) Stack objects
+ * into which cards were dealt.
+ */
+public class ResetDeckMove extends ks.common.model.Move {
+	/** The deck. */
+    protected Deck deck;
+	
+	/** Stacks containing cards. */
+	protected Stack[] stacks;
+	/**
+	 * Reset Deck by populating using cards from given stacks in order.
+	 */
+	public ResetDeckMove(Deck from, Stack[] stacks) {
+		super();
+		this.deck = from;
+		this.stacks = stacks;
+	}
+	
+	/** 
+	 * Reset Deck by populating using cards from the single stack.
+	 */
+	public ResetDeckMove(Deck from, Stack singleStack) {
+		super();
+		this.deck = from;
+		this.stacks = new Stack[] { singleStack };
+	}
+	
+	/**
+	 * Each move should knows how to execute itself.
+	 */
+	public boolean doMove (Solitaire theGame) {
+		// VALIDATE:
+		if (valid (theGame) == false)
+			return false;
+		// EXECUTE:
+		int numAdded = 0;
+		for (int i = stacks.length-1; i >= 0; i--) {
+			while (!stacks[i].empty()) {
+				deck.add(stacks[i].get());
+				numAdded++;
+			}
+		}
+		// finally update the total number.
+		theGame.updateNumberCardsLeft(numAdded);
+		return true;
+	}
+	/**
+	 * This move cannot be undone. 
+	 */
+	public boolean undo(ks.common.games.Solitaire game) {
+		return false;
+	}
+	
+	/**
+	 * Validate ResetDeck Move.
+	 * @param game edu.wpi.cs.soltaire.games.Solitaire
+	 */
+	public boolean valid (ks.common.games.Solitaire game) {
+		// VALIDATION:
+		boolean validation = false;
+		if (deck.empty())
+			validation = true;
+		return validation;
+	}
+}
+"]
+}}
+
+}
+----
+
+### inhabitant
+
