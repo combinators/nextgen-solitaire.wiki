@@ -1,4 +1,6 @@
-The following SCS specification is parsed by the initial CLS tool developed by Boris Düdder in his PhD dissertation 
+The LaunchPad tool, described in link:https://dl.acm.org/citation.cfm?id=2791076[Towards migrating object-oriented frameworks to enable synthesis of product line members], creates SCS and INHAB files to be processed by a BCL tool. Using LaunchPad, one can configure an instance of a product line family. Once configured, all necessary combinators are gathered together into a single repository for processing.
+
+The following SCS specification for the Narcotic solitaire variation is parsed by the initial BCL tool developed by Boris Düdder in his PhD dissertation 
 https://eldorado.tu-dortmund.de/handle/2003/33659[Automatic Synthesis of Component & Connector-Software Architectures with Bounded Combinatory Logic, 2014]. This was placed in a file "file.scs". Then a second file was required to capture the link:https://github.com/combinators/nextgen-solitaire/wiki/V-1.0-Original-Narcotic-Definition-%28INHAB-File%29[inhabitation request]
 
 
