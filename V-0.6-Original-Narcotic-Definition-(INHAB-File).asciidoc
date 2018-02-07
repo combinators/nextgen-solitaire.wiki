@@ -3,15 +3,18 @@ The INHAB file contains the semantic type information for the associated combina
 
 ### kinds
 
-
+[source,java]
+----
 // So far the only variable within type hierarchy for L2.
 // Not sure how to develop concepts here...
 
 gameType ~> freeCell, narcotic, fourteenout, klondike
-
+----
 
 ### combinatorsD
 
+[source,java]
+----
 Fields : #[narcotic, pilerule] -> 
 #[narcotic, fields]
 
@@ -139,7 +142,11 @@ PileToPile : #[narcotic, pile_to_pile]
 ResetDeckMove : #[alpha.gameType, namerule] -> 
 #[alpha.gameType, deck_reset_move]
 
+----
 
+### Inhabitation request
 
-### |- ? : #[narcotic, full]
-
+[source,java]
+----
+|- ? : #[narcotic, full]
+----
