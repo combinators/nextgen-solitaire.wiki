@@ -1,5 +1,5 @@
 The following SCS specification is parsed by the initial CLS tool developed by Boris Düdder in his PhD dissertation 
-https://eldorado.tu-dortmund.de/handle/2003/33659[Automatic Synthesis of Component & Connector-Software Architectures with Bounded Combinatory Logic, 2014]. This was placed in a file "file.scs". Then a second file was required to capture the link:https://github.com/combinators/nextgen-solitaire/wiki/V-0.6-Original-Narcotic-Definition-%28INHAB-File%29[inhabitation request]
+https://eldorado.tu-dortmund.de/handle/2003/33659[Automatic Synthesis of Component & Connector-Software Architectures with Bounded Combinatory Logic, 2014]. This was placed in a file "file.scs". Then a second file was required to capture the link:https://github.com/combinators/nextgen-solitaire/wiki/V-1.0-Original-Narcotic-Definition-%28INHAB-File%29[inhabitation request]
 
 
 ### declarations
