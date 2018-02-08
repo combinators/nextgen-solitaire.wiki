@@ -29,3 +29,5 @@ Version 1.0 was released on **March 15 2015** and is referred to by the FeatureI
 ## V2.0 using Scala
 
 The current Scala implementation hosted on [[http://combinators.org]] represents the culmination of several years of work investigating the use of combinatory logic synthesis to support the automated composition of non-trivial software systems. Jan Bessai has coded a Scala implementation of the CLS algorithm. The most important result of this effort is that it eliminates our dependence on domain-specific languages. All combinators are coded in Scala and processed using the Scala Build Tool (sbt) which means we can take full advantage of modern development environments such as IntelliJ. 
+
+**[[View Artifacts for V2.0|https://github.com/combinators/nextgen-solitaire/wiki/V-2.0-solitaire]]** where you can find installation instructions.
