@@ -29,3 +29,5 @@ Version 1.0 was released on **March 15 2015** and is referred to by the FeatureI
 ## V2.0 using Scala
 
 The current Scala implementation hosted on [[http://combinators.org]] represents the culmination of several years of work investigating the use of combinatory logic synthesis to support the automated composition of non-trivial software systems.
+
+A **[[Short Video|https://www.youtube.com/watch?v=PtmbigKGxgQ]]** provides instructions for installing all required software for the solitaire product line. It shows how to use automatic synthesis to construct a working version of the standard [[Klondike Solitaire Variation|https://en.wikipedia.org/wiki/Klondike_(solitaire)]] from the repository.
