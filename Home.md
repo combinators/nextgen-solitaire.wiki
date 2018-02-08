@@ -22,8 +22,8 @@ This was constructed from a library as follows:
 > * [[narcotic.inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-narcotic-narcotic.inhab]]
 > * [[narcotic.scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-narcotic-narcotic.scs]]
 * solitaire
-> * [[Solitaire.inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-Solitaire.inhab]]
-> * [[Solitaire.scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-Solitaire.scs]]
+> * [[Solitaire.inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-Solitaire.inhab]]
+> * [[Solitaire.scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-Solitaire.scs]]
 > * moves
 > > * DeckMove.{inhab, scs}
 > > * PileMove.{inhab,scs}
