@@ -1,12 +1,12 @@
 [source,java]
 ----
-	Game : #[testcases, alpha.gameType, all] ->
-		#[moves,     alpha.gameType] ->
-		#[allControllers, alpha.gameType] ->
-		#[methods, alpha.gameType] ->
-		#[fields, alpha.gameType] ->
-		#[winrule, alpha.gameType] -> 
-		#[initializationsteps, alpha.gameType] ->
-		#[namerule, alpha.gameType] -> 
-		#[game, alpha.gameType]
+	Game : #[testcases,             alpha.gameType, all] ->
+		#[moves,                alpha.gameType] ->
+		#[allControllers,       alpha.gameType] ->
+		#[methods,              alpha.gameType] ->
+		#[fields,               alpha.gameType] ->
+		#[winrule,              alpha.gameType] -> 
+		#[initializationsteps,  alpha.gameType] ->
+		#[namerule,             alpha.gameType] -> 
+		#[game,                 alpha.gameType]
 ----
