@@ -16,7 +16,7 @@ We started with a tool developed by Boris Düdder as part of his PhD dissertatio
 
 The first working iteration (LaunchPad-v0.6) was completed in November 2014, using a standalone F# executable on a Windows platform which synthesized three different variations -- FreeCell, Narcotic and Klondike.
 
-
+**[[View Artifacts for V0.6|https://github.com/combinators/nextgen-solitaire/wiki/V-0.6-solitaire]]**
 
 ## V1.0 using LaunchPad plugin in Eclipse 
 
