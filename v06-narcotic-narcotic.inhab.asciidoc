@@ -81,12 +81,12 @@ combinatorsD
     // Everything Below this line is generic to solitaire architecture and should be moved
     // to its own .inhab files. DONE!
     // --------------------------------------------------------------------------------------
-	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\Solitaire.inhab")
-	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\moves\DeckMove.inhab")
-	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\moves\PileMove.inhab")
-	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\moves\ResetDeckMove.inhab")
-	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\controllers\DeckController.inhab")
-	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\controllers\PileController.inhab")
+	!import("solitaire\Solitaire.inhab")
+	!import("solitaire\moves\DeckMove.inhab")
+	!import("solitaire\moves\PileMove.inhab")
+	!import("solitaire\moves\ResetDeckMove.inhab")
+	!import("solitaire\controllers\DeckController.inhab")
+	!import("solitaire\controllers\PileController.inhab")
 	
 	// each of these designates a solution. if only one, then can map to ""
 	PileDesignate : #[narcotic, pileControllerName]
