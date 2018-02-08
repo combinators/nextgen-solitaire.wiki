@@ -1,0 +1,8 @@
+[source,java]
+----
+// Note: assumes import of kind 
+//    gameType ~> narcotic
+
+ResetDeckMove : #[alpha.gameType, namerule] ->	
+			#[alpha.gameType, deck_reset_move] 
+----
