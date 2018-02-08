@@ -12,10 +12,28 @@ Researchers [[Jakob Rehof|http://ls14-www.cs.tu-dortmund.de/cms/en/staff/profs/R
 The Solitaire Product Line example is the result of this combined effort.
 
 ## V0.6 using synthesis tool developed by Boris Düdder
-A CLS tool developed by Boris Düdder as part of his PhD dissertation **[[Automatic Synthesis of Component & Connector-Software Architectures with Bounded Combinatory Logic, 2014|https://eldorado.tu-dortmund.de/handle/2003/33659]]**.
+We started with a tool developed by Boris Düdder as part of his PhD dissertation **[[Automatic Synthesis of Component & Connector-Software Architectures with Bounded Combinatory Logic, 2014|https://eldorado.tu-dortmund.de/handle/2003/33659]]**.
 
 The first working iteration (LaunchPad-v0.6) was completed in November 2014, using a standalone F# executable on a Windows platform which synthesized three different variations -- FreeCell, Narcotic and Klondike.
 
+This was constructed from a library as follows:
+
+* narcotic
+> * narcotic.inhab
+> * narcotic.scs
+* solitaire
+> * Solitaire.inhab
+> * Solitaire.scs
+> * moves
+> > * DeckMove.{inhab, scs}
+> > * PileMove.{inhab,scs}
+> > * ResetDeckMove.{inhab, scs}
+> * controllers
+> > * ColumnController.{inhab, scs}
+> > * DeckController.{inhab, scs}
+> > * PileController.{inhab, scs}
+
+final
 
 ## V1.0 using LaunchPad plugin in Eclipse 
 
