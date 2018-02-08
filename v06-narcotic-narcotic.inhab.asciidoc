@@ -1,0 +1,97 @@
+[source,java]
+----
+// base is native types, tending to be concrete types in L1
+base : int, boolean, real, void
+
+kinds
+	gameType ~> narcotic
+	
+combinatorsD
+
+
+    // insert each type found in the variation.    
+	WinRule : #[narcotic, pilerule] ->
+			  #[winrule, narcotic]
+	NameRule : #[namerule, narcotic]
+	
+	PileRule : #[narcotic, pilerule]
+	
+	// determines pile to pile conditions for controlling those moves
+	PileToPileCondition: #[narcotic, pile_to_pile_condition]
+	
+	// Moves
+	DeckToStacks : #[narcotic, deck_to_stacks]
+	PileToPile  : #[narcotic, pile_to_pile]
+	RemoveCards : #[narcotic, remove_cards_from_pile]
+	
+	RemoveCardsMove : #[namerule, narcotic] ->
+					  #[narcotic, pilerule] ->
+					  #[narcotic, pile_remove_cards_move]
+	
+	// handle press on deck for Narcotic
+	DeckMousePressed : #[namerule, narcotic] -> 
+					   #[narcotic, deckReset] ->
+					   #[narcotic, deckPressed]
+	DeckResetPressed : #[namerule, narcotic] -> 
+					   #[narcotic, deckReset]
+	
+	PileMousePressed : #[namerule, narcotic] ->
+					   #[narcotic, pilePressed]
+	PileMouseClicked : #[namerule, narcotic] ->
+					   #[narcotic, pileClicked]
+	PileMouseReleased : #[narcotic, pileReleased]
+	
+	// Controllers take action; these are specialized for each instance and non-reusable since this aggregates
+	// all of the individual reusable controllers.
+	Controllers : #[narcotic, deck_to_pile_move] ->
+				  #[narcotic, pile_to_pile_move] ->
+				  #[narcotic, deck_reset_move] ->
+				  #[narcotic, pile_remove_cards_move] ->
+				  #[narcotic, deckController] ->
+				  #[narcotic, pileController] ->
+				  #[narcotic, allControllers]
+
+	// moves to be here
+	Moves : [	#[narcotic, deck_to_pile_move] -> 
+				  #[narcotic, moves, dealCards],
+				#[narcotic, pile_to_pile_move] ->
+				  #[narcotic, moves, moveCards],
+				#[narcotic, deck_reset_move] ->
+				  #[narcotic, moves, resetDeck],
+				#[narcotic, pile_remove_cards_move] ->
+				  #[narcotic, moves, removeCards]
+			]
+
+	Methods : #[methods, narcotic]
+	
+	// define new fields
+	Fields : #[narcotic, pilerule] ->
+			 #[fields, narcotic]
+	
+	// only initialization steps need to know..
+	InitializationSteps : #[namerule, narcotic] -> 
+						  #[narcotic, pilerule] ->
+						  #[initializationsteps, narcotic]
+
+	// placeholder for now
+	AllTestCases :  #[testcases, narcotic, all]
+		   
+		   
+	 
+    // Everything Below this line is generic to solitaire architecture and should be moved
+    // to its own .inhab files. DONE!
+    // --------------------------------------------------------------------------------------
+	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\Solitaire.inhab")
+	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\moves\DeckMove.inhab")
+	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\moves\PileMove.inhab")
+	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\moves\ResetDeckMove.inhab")
+	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\controllers\DeckController.inhab")
+	!import("..\..\FeaturesAndBCL\Solitaire\Models\Library\solitaire\controllers\PileController.inhab")
+	
+	// each of these designates a solution. if only one, then can map to ""
+	PileDesignate : #[narcotic, pileControllerName]
+	
+
+// build narcotic
+|- ? : #[narcotic, game]
+----
