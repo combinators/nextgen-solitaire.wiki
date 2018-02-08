@@ -22,4 +22,5 @@ The first working iteration (LaunchPad-v0.6) was completed in November 2014, usi
 
 The paper **[[Towards migrating object-oriented frameworks to enable synthesis of product line members|https://dl.acm.org/citation.cfm?id=2791076]]** describes the initial prototype of a tool developed to work with product lines.
 
+**[[View Artifacts for V1.0|https://github.com/combinators/nextgen-solitaire/wiki/V-1.0-solitaire]]** where you can find installation instructions.
 
