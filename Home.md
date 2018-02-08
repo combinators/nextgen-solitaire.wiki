@@ -19,8 +19,8 @@ The first working iteration (LaunchPad-v0.6) was completed in November 2014, usi
 This was constructed from a library as follows:
 
 * narcotic
-> * [[narcotic.inhab|http://www.example]]
-> * narcotic.scs
+> * [[narcotic.inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-narcotic-narcotic.inhab]]
+> * [[narcotic.scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-narcotic-narcotic.scs]]
 * solitaire
 > * Solitaire.inhab
 > * Solitaire.scs
