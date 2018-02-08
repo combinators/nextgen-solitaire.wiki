@@ -33,7 +33,7 @@ This was constructed from a library as follows:
 > > * DeckController.{[[inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-controllers-DeckController.inhab]], [[scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-controllers-DeckController.scs]]}
 > > * PileController.{[[inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-controllers-PileController.inhab]], [[scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-controllers-PileController.scs]]}
 
-
+The above structure decompose the problem into a number of independent files, which are imported by [[narcotic.inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-narcotic-narcotic.inhab]]and [[narcotic.scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-narcotic-narcotic.scs]].
 
 ## V1.0 using LaunchPad plugin in Eclipse 
 
