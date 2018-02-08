@@ -1,0 +1,383 @@
+[source,java]
+----
+
+declarations
+	
+	// start from solitaire base. Note this is a hack to get working. We need a more
+	// formal declaration ala packaging and modules to declare interfaces, when 
+	// an inhabitant is allowed to be visible or not.
+	// ALSO can't use relative path names...
+	!import("solitaire\Solitaire.scs")
+	!import("solitaire\controllers\DeckController.scs")
+	!import("solitaire\controllers\PileController.scs")
+	
+	!import("solitaire\moves\ResetDeckMove.scs")
+	!import("solitaire\moves\DeckMove.scs")
+	!import("solitaire\moves\PileMove.scs")
+	
+	// No need to differentiate
+	PileDesignate : { box [""] }
+	
+	// Determines win conditions: Has access to all methods and variables of Solitaire class. TBA
+	WinRule : { 
+		λpiles.  {letbox NumPiles     = {piles}   in {
+			box ["
+			if (deck.empty()) {
+				for (int i = 0; i < " NumPiles "; i++) {
+					if (!pile[i].empty()) { return false; }
+				}
+				return true;
+			}
+			"]
+		}}
+	}
+
+	// Specify the variation name. Used extensively for properly generating files in the right directory.
+	NameRule : { box ["Narcotic"] }
+	
+	// number of piles in the game
+	PileRule : { box ["4"] }
+
+	// Narcotic moves
+	DeckToStacks : { box ["DealStacksMove"] }   // ugh. Keep names consistent...
+	PileToPile :  { box ["MovePileCardPile"] }
+	RemoveCards : { box ["MoveRemoveCards"] }
+	
+	// how to set up the cards for Narcotic
+	InitializationSteps : {
+		λname.  {letbox NameParameter     = {name} in { 
+		λpiles. {letbox NumPiles          = {piles} in { 
+		
+			box ["
+				// Fields
+				CardImages ci = getCardImages();
+		
+				int cw = ci.getWidth();
+				int ch = ci.getHeight();
+
+				// Setup the scoreView
+				scoreView  = new IntegerView(score);
+				scoreView.setBounds (100 + ("NumPiles"+1)*cw, 20, 100, 60);
+				addViewWidget (scoreView);
+				scoreView.setMouseAdapter(new SolitaireReleasedAdapter(this));
+				
+				// Setup numLeft
+				numLeftView = new IntegerView (getNumLeft());
+				numLeftView.setBounds (200 + ("NumPiles"+1)*cw, 20, 100, 60);
+				addViewWidget (numLeftView);
+				numLeftView.setMouseAdapter(new SolitaireReleasedAdapter(this));
+		
+				// add to our model a deck, properly shuffled using the seed. 
+				deck = new Deck();
+				deck.create(seed);
+				addModelElement(deck);
+				deckView = new DeckView(deck);
+				deckView.setBounds(20, 20, cw, ch);
+				addViewWidget(deckView);
+				deckView.setMouseAdapter(new DeckController (this));
+
+				for (int i = 0; i < " NumPiles " ; i++) {
+					pile[i] = new Pile(\"pile\" + i);
+					addModelElement(pile[i]);
+					
+					pileView[i]= new PileView(pile[i]);
+					pileView[i].setBounds(40 + i*20 + (i+1)*cw, 20, cw, ch);
+					addViewWidget(pileView[i]);
+					pileView[i].setMouseAdapter(new PileController (this, pileView[i]));
+				}
+				
+				updateNumberCardsLeft(52);
+				
+				// prepare game
+				// each column gets a card from the deck.
+				for (int i = 0; i < " NumPiles " ; i++) {
+					pile[i].add(deck.get());
+					updateNumberCardsLeft(-1);
+				}
+			"]
+	    }}
+		}}
+	}
+	
+	// this works, but why go through this inelegant solution?
+	Methods : {
+		
+		box ["
+			// methods go here....
+			"]
+	}	
+	
+	// the rightmost one is the target and that is needed. In Pre/Post this target
+	// is the effect.
+	Fields : {
+		λpiles.  {letbox NumPiles     = {piles} in { 
+		
+		// only need this one here because we pass 'field' through as a string to box'd code.
+		
+		box ["
+			// every solitaire variation must have scoreview but numLeft is optional
+			// only show it if you need it
+			IntegerView scoreView;
+			IntegerView numLeftView;
+			
+			Deck deck;
+			DeckView deckView;
+			Pile[] pile = new Pile[" NumPiles "];
+			PileView[] pileView = new PileView[" NumPiles "];
+			
+			"]
+		}}
+		
+	}
+	
+	
+	RemoveCardsMove : {
+		λname.   {letbox NameParameter     = {name} in { 
+		λpiles.  {letbox NumPiles          = {piles} in { 
+	
+		box ["=======" NameParameter "\MoveRemoveCards.java=======
+package " NameParameter ";
+
+import ks.common.games.*;
+import ks.common.model.*;
+
+/**
+ * Represents the reset of the deck.
+ */
+public class MoveRemoveCards extends ks.common.model.Move {
+	
+	/** Piles. */
+	protected Pile[] piles;
+	protected Card[] removed;
+
+	public MoveRemoveCards(Pile[] piles) {
+		super();
+
+		this.piles = piles;
+		this.removed = new Card[piles.length];
+	}
+	
+	/**
+	 * Each move should knows how to execute itself.
+	 */
+	public boolean doMove (Solitaire theGame) {
+
+		// VALIDATE:
+		if (valid (theGame) == false)
+			return false;
+
+		// EXECUTE:
+		for (int i = 0; i < " NumPiles "; i++) {
+			removed[i] = piles[i].get();
+		}
+
+		// finally update the total number.
+		theGame.updateScore(removed.length);
+		return true;
+	}
+	/**
+	 * Undo move. 
+	 */
+	public boolean undo(ks.common.games.Solitaire theGame) {
+		theGame.updateScore(-removed.length);
+		for (int i = 0; i < " NumPiles "; i++) {
+			piles[i].add(removed[i]);
+			removed[i] = null;
+		}
+		
+		return true;
+	}
+	
+	/**
+	 * Validate Move.
+	 * @param game edu.wpi.cs.soltaire.games.Solitaire
+	 */
+	public boolean valid (ks.common.games.Solitaire theGame) {
+		// VALIDATION:
+		if (piles[0].empty()) { return false; }
+	
+		for (int i = 1; i < " NumPiles "; i++) {
+			if (piles[i].empty() || piles[i].rank() != piles[0].rank()) { return false; }
+		}
+
+		return true;
+	}
+}
+		"]
+		
+		}}
+		}}
+	}
+	
+
+	
+	
+	
+	DeckResetPressed : {
+		λname. {letbox NameParameter        = {name} in { 
+		λm.    {letbox M                    = {m} in {      // context parameter
+		
+			box [" 
+				// Find the deck from our model and pile array. Frustrating that scope context could interfere. I guess
+				// we could have placed this whole thing into its own block. This is issue with L1-language
+				" M " = new ResetDeckMove((("NameParameter")theGame).deck,
+										   (("NameParameter")theGame).pile);
+
+				if (" M ".doMove(theGame)) {
+					// SUCCESS: have solitaire game store this move
+					theGame.pushMove(" M ");
+				} 
+			"]
+		
+		}}
+		}}
+	}
+	
+	// It would be nice for import dependencies required by this #box[] to be passed along
+	// so the environment could add it; instead I have to manually add these imports to DeckController
+	DeckMousePressed : {
+		λname. {letbox NameParameter        = {name} in { 
+		λra.   {letbox ResetAlternative     = {ra box["m"]} in { 
+		λm.    {letbox M                    = {m} in { 
+		
+		
+			box [" // how should Narcotic handle deck press events?
+				// Find the deck from our model and pile array
+				" M " = new DealStacksMove((("NameParameter")theGame).deck,
+										   (("NameParameter")theGame).pile);
+
+				if (" M ".doMove(theGame)) {
+					// SUCCESS: have solitaire game store this move
+					theGame.pushMove(" M ");
+				} else {
+					" ResetAlternative "
+				}
+			"]
+		
+		}}
+		}}
+		}}
+	}
+	
+
+	// It would be nice for import dependencies required by this #box[] to be passed along
+	// so the environment could add it; instead I have to manually add these imports to PileController
+	PileMousePressed : {
+		λname. {letbox NameParameter        = {name} in { 
+		
+			box [" // how should Narcotic handle pile press events?
+				
+			// Ask PileView to retrieve the top card as a CardView Widget
+			me_widget = src.getCardViewForTopCard(me);
+			me_ignore = false;
+			
+			// we simply redraw our source pile to avoid flicker
+			src.redraw();
+			"]
+		
+		}}
+	}
+	
+	PileMouseClicked : { 
+		λname. {letbox NameParameter        = {name} in { 
+
+		box [" 
+			// Try to make the move
+			Move m = new MoveRemoveCards ((("NameParameter")theGame).pile);
+			if (m.doMove (theGame)) {
+				// SUCCESS
+				theGame.pushMove (m);
+			}
+		"]
+		}}
+	}
+	
+	PileMouseReleased : { box [" 
+		
+		/** Must be the CardView widget. */
+		CardView cardView = (CardView) w;
+		Card theCard = (Card) cardView.getModelElement();
+
+		/** Recover the From Pile */
+		PileView fromPileView = (PileView) c.getDragSource();
+		Pile fromPile = (Pile) fromPileView.getModelElement();
+
+		// Determine the To Pile
+		Pile toPile = (Pile) src.getModelElement();
+
+		// Try to make the move
+		Move m = new MovePileCardPile (fromPile, theCard, toPile);
+		if (m.doMove (theGame)) {
+			// SUCCESS
+			theGame.pushMove (m);
+		} else {
+			// invalid move! Return to the pile from whence it came.
+			// Rely on the ability of each Widget to support this method.
+			fromPileView.returnWidget (cardView);
+		}
+
+		// Since we could be released over a widget, or over the container, 
+		// we must repaint everything to be safe
+		c.repaint();
+	"] }
+	
+	// Narcotic conditions for PileToPile moves
+	PileToPileCondition : {
+		box ["
+			if (!target.empty() && target.rank() == card.getRank()) {
+				String pile1Name = target.getName();
+				String pile2Name = source.getName();
+
+				int rc = pile1Name.compareTo (pile2Name);
+
+				// We must be to the left
+				if (rc < 0) {
+					validation = true;
+				}
+			}
+		
+		"]
+		
+	}
+	
+	
+	// specialized to instance. Create Move and Controllers 
+	Controllers : {
+		λdm.  {letbox DeckMove     		 = {dm} in { 
+		λpm.  {letbox PileMove     		 = {pm} in { 
+		λrm.  {letbox ResetMove    		 = {rm} in { 
+		λrmc. {letbox RemoveCardsMove   = {rmc} in { 
+		λdc.  {letbox DeckController     = {dc} in { 
+		λpc.  {letbox PileController     = {pc} in { 
+		
+		box [" // Controllers here
+			
+		"
+		DeckMove
+		PileMove
+		ResetMove
+		RemoveCardsMove
+		DeckController
+		PileController]
+		
+		}}
+		}}
+		}}
+		}}
+		}}
+		}}
+		
+	}
+	
+	Moves : { 
+		λm.  {letbox Move     = {m} in { 
+			box [" // moves "
+			Move] 
+		}}
+	}
+
+	AllTestCases : { box ["// all test cases"]}
+	
+	
+inhabitant
+----
