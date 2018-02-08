@@ -7,7 +7,7 @@ We have developed a number of prototype tools for applying CLS to synthesizing S
 Researchers [[Jakob Rehof|http://ls14-www.cs.tu-dortmund.de/cms/en/staff/profs/Rehof]], [[Boris Düdder|http://diku.dk/english/staff/?pure=en/persons/575423]] and [[George Heineman|http://www.cs.wpi.edu/~heineman]] put together two independent research streams:
 
 1. [[Using Inhabitation in Bounded Combinatory Logic with Intersection Types for Composition Synthesis [Boris Düdder (Technical University of Dortmund), Oliver Garbe (Technical University of Dortmund), Moritz Martens (Technical University of Dortmund), Jakob Rehof (Technical University of Dortmund), Paweł Urzyczyn (University of Warsaw)]|https://arxiv.org/abs/1307.8203]]
-2. [[An Instance-Oriented Approach to Constructing Product Lines from Layers [Heineman(WPI)]|ftp://ftp.cs.wpi.edu/pub/techreports/pdf/05-06.pdf]]
+2. [[An Instance-Oriented Approach to Constructing Product Lines from Layers [Heineman (WPI)]|ftp://ftp.cs.wpi.edu/pub/techreports/pdf/05-06.pdf]]
 
 The Solitaire Product Line example is the result of this combined effort.
 
