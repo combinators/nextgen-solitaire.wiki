@@ -25,15 +25,15 @@ This was constructed from a library as follows:
 > * [[Solitaire.inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-Solitaire.inhab]]
 > * [[Solitaire.scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-Solitaire.scs]]
 > * moves
-> > * DeckMove.{inhab, scs}
-> > * PileMove.{inhab,scs}
-> > * ResetDeckMove.{inhab, scs}
+> > * DeckMove.{[[inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-moves-DeckMove.inhab]], [[scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-moves-DeckMove.scs]]}
+> > * PileMove.{[[inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-moves-PileMove.inhab]], [[scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-moves-PileMove.scs]]}
+> > * ResetDeckMove.{[[inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-moves-ResetDeckMove.inhab]], [[scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-moves-ResetDeckMove.scs]]}
 > * controllers
-> > * ColumnController.{inhab, scs}
-> > * DeckController.{inhab, scs}
-> > * PileController.{inhab, scs}
+> > * ColumnController.{[[inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-controllers-ColumnController.inhab]], [[scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-controllers-ColumnController.scs]]}
+> > * DeckController.{[[inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-controllers-DeckController.inhab]], [[scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-controllers-DeckController.scs]]}
+> > * PileController.{[[inhab|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-controllers-PileController.inhab]], [[scs|https://github.com/combinators/nextgen-solitaire/wiki/v06-solitaire-controllers-PileController.scs]]}
 
-final
+
 
 ## V1.0 using LaunchPad plugin in Eclipse 
 
