@@ -19,7 +19,7 @@ The first working iteration (LaunchPad-v0.6) was completed in November 2014, usi
 This was constructed from a library as follows:
 
 * narcotic
-> * narcotic.inhab
+> * [[narcotic.inhab|http://www.example]]
 > * narcotic.scs
 * solitaire
 > * Solitaire.inhab
