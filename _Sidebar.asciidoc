@@ -1,5 +1,5 @@
 https://github.com/combinators/nextgen-solitaire/wiki[Home]
 
-V0.6
+https://github.com/combinators/nextgen-solitaire/wiki/V-0.6-solitaire[V0.6]
 
-https://github.com/combinators/nextgen-solitaire/wiki/V-1.0-Original-Narcotic-Definition-(SCS-File)[V1.0]
+https://github.com/combinators/nextgen-solitaire/wiki/V-1.0-solitaire[V1.0]
