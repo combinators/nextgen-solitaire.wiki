@@ -14,7 +14,7 @@ The Solitaire Product Line example is the result of this combined effort.
 ## V0.6 using synthesis tool developed by Boris Düdder
 We started with a tool developed by Boris Düdder as part of his PhD dissertation **[[Automatic Synthesis of Component & Connector-Software Architectures with Bounded Combinatory Logic, 2014|https://eldorado.tu-dortmund.de/handle/2003/33659]]**.
 
-The first working iteration (LaunchPad-v0.6) was completed in November 2014, using a standalone F# executable on a Windows platform which synthesized three different variations -- FreeCell, Narcotic and Klondike.
+The first working iteration (LaunchPad-v0.6) was completed in **November 2014**, using a standalone F# executable on a Windows platform which synthesized three different variations -- FreeCell, Narcotic and Klondike.
 
 **[[View Artifacts for V0.6|https://github.com/combinators/nextgen-solitaire/wiki/V-0.6-solitaire]]** where you can find installation instructions.
 
@@ -24,3 +24,8 @@ The paper **[[Towards migrating object-oriented frameworks to enable synthesis o
 
 **[[View Artifacts for V1.0|https://github.com/combinators/nextgen-solitaire/wiki/V-1.0-solitaire]]** where you can find installation instructions.
 
+Version 1.0 was released on **March 15 2015** and is referred to by the FeatureIDE developers on their web site.
+
+## V2.0 using Scala
+
+The current Scala implementation hosted on [[http://combinators.org]] represents the culmination of several years of work investigating the use of combinatory logic synthesis to support the automated composition of non-trivial software systems.
